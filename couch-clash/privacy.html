@@ -1,39 +1,100 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Couch Clash – Privacy Policy</title>
+<meta name="description" content="Privacy Policy for the Couch Clash Android app.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--fg:#1d1d24;--mute:#5b5b66;--acc:#e8425a}
-@media (prefers-color-scheme:dark){:root{--bg:#15151c;--fg:#ececf2;--mute:#a4a4b0;--acc:#ff6b81}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
-main{max-width:720px;margin:0 auto;padding:32px 16px 64px}
-h1{margin:0 0 4px}h2{margin-top:32px;font-size:1.15rem}small,.mute{color:var(--mute)}a{color:var(--acc)}
+:root{--bg:#fff8ec;--stripe:#fdeed4;--card:#fff;--ink:#2b2140;--mute:#5e5670;--line:#2b2140;--soft:#fdeed4;
+  --p1:#e02f45;--p2:#1f6fd6;--p3:#187a40;--p4:#8a4be0;--gold:#ffc531}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1626;--stripe:#211c30;--card:#262036;--ink:#f3eefc;--mute:#b9b0cc;--line:#0e0b16;--soft:#332b48;
+  --p1:#ff5d70;--p2:#5b9bff;--p3:#3fc979;--p4:#b48aff}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:600 17px/1.65 Nunito,system-ui,sans-serif;
+  background:repeating-linear-gradient(135deg,var(--bg) 0 28px,var(--stripe) 28px 56px)}
+main{max-width:760px;margin:0 auto;padding:40px 16px 56px}
+.hero{text-align:center;margin-bottom:28px}
+.logo{font:400 clamp(44px,11vw,76px)/1 'Lilita One',sans-serif;letter-spacing:1px;margin:0;
+  text-shadow:0 4px 0 var(--line)}
+.logo span:nth-child(4n+1){color:var(--p1)}.logo span:nth-child(4n+2){color:var(--p2)}
+.logo span:nth-child(4n+3){color:var(--p3)}.logo span:nth-child(4n){color:var(--p4)}
+.tag{margin:10px 0 0;letter-spacing:4px;font-weight:800;font-size:13px;color:var(--mute)}
+h1{font:400 34px/1.1 'Lilita One',sans-serif;margin:26px 0 12px;letter-spacing:.5px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pill{background:var(--card);border:3px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:800}
+.pill code{font:700 13px ui-monospace,Consolas,monospace;color:var(--p2)}
+.card{background:var(--card);border:4px solid var(--line);border-radius:24px;box-shadow:0 8px 0 var(--line);
+  padding:22px 22px 20px;margin:0 0 24px}
+.glance{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.tile{background:var(--soft);border:3px solid var(--line);border-radius:18px;padding:14px 10px;text-align:center;font-weight:800;font-size:15px;line-height:1.3}
+.tile b{display:block;font-size:30px;margin-bottom:6px}
+@media (max-width:520px){.glance{grid-template-columns:1fr}.tile{display:flex;align-items:center;gap:12px;text-align:left}.tile b{margin:0}}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.badge{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;border:4px solid var(--line)}
+h2{font:400 24px/1.2 'Lilita One',sans-serif;margin:0;letter-spacing:.3px}
+p{margin:8px 0}ul{margin:8px 0;padding-left:22px}li{margin:4px 0}li::marker{color:var(--p2)}
+a{color:var(--p2);font-weight:800}
+.muted{color:var(--mute)}
+.btn{display:inline-block;margin-top:10px;background:var(--gold);color:#2b2140;text-decoration:none;border:4px solid var(--line);
+  border-radius:16px;padding:10px 22px;box-shadow:0 6px 0 var(--line);font-weight:800}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+footer{text-align:center;color:var(--mute);font-size:14px;margin-top:8px}
 </style></head><body><main>
-<h1>Privacy Policy</h1>
-<p class="mute">Couch Clash (Android app <code>com.intellicraft.couchclash</code>) · Effective 30 November 2026</p>
 
-<h2>Short version</h2>
-<p>Couch Clash has no accounts and no servers of its own. We do not collect your name, email, contacts, photos or precise location. The app shows ads from Google AdMob, and Google may collect some device data to show and measure those ads.</p>
+<header class="hero">
+  <p class="logo" aria-label="Couch Clash"><span>C</span><span>O</span><span>U</span><span>C</span><span>H</span> <span>C</span><span>L</span><span>A</span><span>S</span><span>H</span></p>
+  <p class="tag">ONE PHONE • ALL FRIENDS</p>
+  <h1>Privacy Policy</h1>
+  <div class="pills">
+    <span class="pill">Android app <code>com.intellicraft.couchclash</code></span>
+    <span class="pill">Effective 30 November 2026</span>
+  </div>
+</header>
 
-<h2>Data kept on your device</h2>
-<p>Game progress, settings and scores are saved only on your phone. They are never sent to us. Uninstalling the app deletes all of it.</p>
+<section class="card">
+  <div class="head"><span class="badge" style="background:var(--gold)">⚡</span><h2>At a glance</h2></div>
+  <div class="glance">
+    <div class="tile"><b>🙅</b>No account, no sign-up</div>
+    <div class="tile"><b>📱</b>Progress stays on your phone</div>
+    <div class="tile"><b>📺</b>Ads by Google AdMob</div>
+  </div>
+  <p class="muted">Couch Clash has no servers of its own. We do not collect your name, email, contacts, photos or precise location.</p>
+</section>
 
-<h2>Advertising (Google AdMob)</h2>
-<p>To show ads, the Google Mobile Ads SDK may collect and process:</p>
-<ul>
-<li>the device's advertising ID and other device identifiers,</li>
-<li>IP address and the approximate location derived from it,</li>
-<li>device and app information (model, OS version, language),</li>
-<li>ad interactions (views, taps) and diagnostic data.</li>
-</ul>
-<p>Google uses this to deliver ads, measure them, and prevent fraud. In the EEA, UK and Switzerland the app asks for your consent before personalised ads are shown. You can reset or delete your advertising ID, or opt out of personalised ads, in your phone's Settings → Google → Ads.</p>
-<p>Learn more: <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from apps that use its services</a> and <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+<section class="card">
+  <div class="head"><span class="badge" style="background:var(--p3)">📱</span><h2>Data kept on your device</h2></div>
+  <p>Game progress, settings, player names and scores are saved only on your phone. They are never sent to us. Uninstalling the app deletes all of it.</p>
+</section>
 
-<h2>Children</h2>
-<p>Couch Clash is not directed at children under 13, and we do not knowingly collect data from them.</p>
+<section class="card">
+  <div class="head"><span class="badge" style="background:var(--p2)">📺</span><h2>Advertising (Google AdMob)</h2></div>
+  <p>Ads keep Couch Clash free. To show them, the Google Mobile Ads SDK may collect and process:</p>
+  <ul>
+    <li>the device's advertising ID and other device identifiers,</li>
+    <li>IP address and the approximate location derived from it,</li>
+    <li>device and app information (model, OS version, language),</li>
+    <li>ad interactions (views, taps) and diagnostic data.</li>
+  </ul>
+  <p>Google uses this to deliver ads, measure them and prevent fraud. Learn more: <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from apps</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+</section>
 
-<h2>Changes</h2>
-<p>If this policy changes, the new version will be posted on this page with a new effective date.</p>
+<section class="card">
+  <div class="head"><span class="badge" style="background:var(--p4)">🛡️</span><h2>Your choices</h2></div>
+  <p>In the EEA, UK and Switzerland the app asks for your consent before personalised ads are shown. You can change it any time: tap the <b>🛡️ shield</b> on the home screen, then <b>AD CHOICES</b>.</p>
+  <p>On any Android phone you can also reset or delete your advertising ID, or opt out of personalised ads, in <b>Settings → Google → Ads</b>.</p>
+</section>
 
-<h2>Contact</h2>
-<p>Questions: <a href="mailto:offerbazar.club@gmail.com">offerbazar.club@gmail.com</a></p>
+<section class="card">
+  <div class="head"><span class="badge" style="background:var(--p1)">🧒</span><h2>Children</h2></div>
+  <p>Couch Clash is not directed at children under 13, and we do not knowingly collect data from them.</p>
+</section>
+
+<section class="card">
+  <div class="head"><span class="badge" style="background:var(--gold)">✉️</span><h2>Changes &amp; contact</h2></div>
+  <p>If this policy changes, the new version will be posted on this page with a new effective date.</p>
+  <p>Questions about privacy? Write to us:</p>
+  <a class="btn" href="mailto:offerbazar.club@gmail.com">offerbazar.club@gmail.com</a>
+</section>
+
+<footer>© 2026 IntelliCraft · Couch Clash</footer>
 </main></body></html>
