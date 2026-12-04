@@ -23,10 +23,15 @@ body:lang(bn),:lang(bn) body{font-family:"Hind Siliguri","Inter",system-ui,sans-
 .wm img{width:34px;height:34px;border-radius:9px}
 footer .wm{color:#fff}
 nav .lang{display:inline-flex!important;padding:7px 13px;border:1px solid var(--line);border-radius:10px;font-weight:600;color:var(--ink);background:#fff}
-.btn.play{padding:11px 22px 11px 18px;gap:12px;text-align:left;line-height:1.15}
-.btn.play svg{width:22px;height:22px;flex:none}
-.btn.play small{display:block;font:500 11.5px/1.2 "Inter",sans-serif;opacity:.9}
-.btn.play b{display:block;font:700 17px/1.2 "Inter",sans-serif}
+.btn.play{background:#0b0b0f;color:#fff;padding:10px 22px 10px 16px;gap:12px;text-align:left;line-height:1.1;border-radius:12px;
+  box-shadow:inset 0 0 0 1px #5f6368,0 4px 0 #26262b,0 14px 26px -12px rgba(11,11,15,.6)}
+.btn.play:hover{background:#1c1c22;box-shadow:inset 0 0 0 1px #80868b,0 5px 0 #26262b,0 18px 30px -12px rgba(11,11,15,.6)}
+.btn.play:active{transform:translateY(4px);box-shadow:inset 0 0 0 1px #5f6368,0 0 0 #26262b}
+.btn.play svg{width:28px;height:28px;flex:none}
+.btn.play small{display:block;margin:0 0 2px;color:#fff;opacity:.9;font:600 10.5px/1.1 "Inter",sans-serif;letter-spacing:.07em;text-transform:uppercase}
+:lang(bn) .btn.play small{text-transform:none;letter-spacing:0;font-size:12px}
+.btn.play b{display:block;color:#fff;font:600 20px/1.1 "Inter",sans-serif;letter-spacing:-.01em}
+.get .btn.play{box-shadow:inset 0 0 0 1px #8a8f98,0 4px 0 #000,0 14px 26px -12px #000}
 .btn{background:linear-gradient(135deg,var(--brand),#8b5cf6 55%,var(--brand-2))}
 .btn:hover{background:linear-gradient(135deg,var(--brand-ink),var(--brand) 60%,var(--brand-2))}
 .free{display:block;margin-top:14px;color:var(--muted);font-size:14px}
@@ -96,7 +101,7 @@ summary::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www
 }
 """
 
-PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.3-9.7zM15.3 13.4l2.9 3-11 6.3c-.5.3-1 .3-1.4.1zM15.3 10.6 6.8 1.2c.4-.2.9-.2 1.4.1l10 5.7zM19.6 8l2.3 1.3c1.2.7 1.2 2.6 0 3.3L19.6 14l-3.2-3z"/></svg>'
+PLAY_ICON = '<svg viewBox="0 0 512 512" aria-hidden="true"><path fill="#00c3ff" d="M64 32 288 256 64 480Z"/><path fill="#00e676" d="M64 32 352 200 288 256Z"/><path fill="#ffc400" d="M352 200 448 256 352 312 288 256Z"/><path fill="#ff3d47" d="M64 480 288 256 352 312Z"/></svg>'
 
 T = {
     "en": {
