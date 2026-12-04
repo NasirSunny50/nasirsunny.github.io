@@ -13,58 +13,87 @@ def play(src):
 
 
 CSS = """
-:root{--bg:#fbfaff;--card:#fff;--ink:#1b1736;--muted:#5d5878;--line:#e7e3f5;--brand:#6b4cf5;--brand2:#ff5f93;--soft:#f1edff;--tip:#fff7e6;--tipline:#f3d9a4}
-@media (prefers-color-scheme:dark){:root{--bg:#0f0d1c;--card:#191630;--ink:#ecebf7;--muted:#a9a5c4;--line:#2c2850;--brand:#9d86ff;--brand2:#ff7fa8;--soft:#221d42;--tip:#2a2314;--tipline:#5a4724}}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali","Noto Sans",sans-serif}
-:lang(bn) body,body:lang(bn){line-height:1.8}
-a{color:var(--brand)}img{max-width:100%;height:auto}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}.narrow{max-width:720px}
-header{border-bottom:1px solid var(--line);background:var(--card)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
-.wm{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
-.wm img{width:32px;height:32px;border-radius:8px}
-.lang{font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:99px;color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:14px;box-shadow:0 8px 24px -10px var(--brand)}
-.btn svg{width:22px;height:22px;flex:none}
-.btn small{display:block;font-weight:500;font-size:12px;opacity:.9;line-height:1.2}.btn b{display:block;line-height:1.2}
-.hero{padding:48px 0 40px}
-.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 16px;letter-spacing:-.02em}
-:lang(bn) h1{letter-spacing:0;line-height:1.3}
-.lead{font-size:19px;color:var(--muted);margin:0 0 24px}
-.tag{display:inline-block;background:var(--soft);color:var(--brand);font-weight:700;font-size:14px;padding:5px 12px;border-radius:99px;margin-bottom:14px}
-.qrcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;text-align:center;box-shadow:0 20px 50px -30px rgba(60,30,160,.5)}
-.qrcard svg{width:100%;max-width:280px;display:block;margin:0 auto;border-radius:12px}
-.qrcard p{margin:12px 0 0;font-size:15px;color:var(--muted)}
-.pts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:15px;color:var(--muted)}
-.pts li::before{content:"✓ ";color:#1fae7a;font-weight:800}
-section{padding:40px 0}
-h2{font-size:clamp(24px,3.4vw,32px);line-height:1.25;margin:0 0 20px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;color:var(--ink);display:block}
-a.card:hover{border-color:var(--brand)}
-.card .ico{font-size:30px}.card h3{margin:8px 0 6px;font-size:20px}.card p{margin:0;color:var(--muted);font-size:16px}
-.card .more{display:inline-block;margin-top:12px;color:var(--brand);font-weight:700}
-.shots{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
-.shots img{width:200px;flex:none;border-radius:14px;scroll-snap-align:start;border:1px solid var(--line)}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
-summary{font-weight:700;cursor:pointer}details p{margin:10px 0 0;color:var(--muted)}
-.crumb{font-size:14px;color:var(--muted);padding-top:20px}.crumb a{color:var(--muted)}
-article h1{margin-top:12px}
-ol.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 24px}
-ol.steps li{counter-increment:s;position:relative;padding:0 0 18px 52px}
-ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--brand);font-weight:800;display:grid;place-items:center}
-ol.steps b{display:block}
-.tip{background:var(--tip);border:1px solid var(--tipline);border-radius:14px;padding:16px 18px;margin:24px 0}
-.tip h2{font-size:19px;margin:0 0 6px}.tip ul{margin:0;padding-left:20px}
-.fig{float:right;width:220px;margin:0 0 16px 24px;border-radius:16px;border:1px solid var(--line)}
-.cta{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin:32px 0;text-align:center;clear:both}
-.cta h2{font-size:22px;margin:0 0 6px}.cta p{margin:0 0 16px;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:15px;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
-footer a{color:var(--muted)}
-@media (max-width:760px){.hero .wrap{grid-template-columns:1fr;gap:28px}.grid3{grid-template-columns:1fr}.fig{float:none;display:block;margin:0 auto 20px;width:200px}.hero{padding-top:28px}}
+:root{--brand:#6b4cf5;--brand-2:#ff5f93;--brand-ink:#3f25b8;--brand-soft:#f1edff}
+body:lang(bn),:lang(bn) body{font-family:"Hind Siliguri","Inter",system-ui,sans-serif;line-height:1.8}
+:lang(bn) h1,:lang(bn) h2,:lang(bn) h3,:lang(bn) summary{font-family:"Anek Bangla","Sora",sans-serif;letter-spacing:0}
+:lang(bn) h1{line-height:1.2}
+.hero{background:linear-gradient(180deg,#f1edff 0%,#fff 62%)}
+.hl{background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wm{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 23px/1 "Sora",sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.wm img{width:34px;height:34px;border-radius:9px}
+footer .wm{color:#fff}
+nav .lang{display:inline-flex!important;padding:7px 13px;border:1px solid var(--line);border-radius:10px;font-weight:600;color:var(--ink);background:#fff}
+.btn.play{padding:11px 22px 11px 18px;gap:12px;text-align:left;line-height:1.15}
+.btn.play svg{width:22px;height:22px;flex:none}
+.btn.play small{display:block;font:500 11.5px/1.2 "Inter",sans-serif;opacity:.9}
+.btn.play b{display:block;font:700 17px/1.2 "Inter",sans-serif}
+.btn{background:linear-gradient(135deg,var(--brand),#8b5cf6 55%,var(--brand-2))}
+.btn:hover{background:linear-gradient(135deg,var(--brand-ink),var(--brand) 60%,var(--brand-2))}
+.free{display:block;margin-top:14px;color:var(--muted);font-size:14px}
+/* 3D coverflow of the store images */
+.fan{position:relative;height:clamp(380px,46vw,560px);max-width:1080px;margin:56px auto 0;perspective:1600px}
+.fan .stage-inner{position:absolute;inset:0;transform-style:preserve-3d}
+.poster{position:absolute;left:50%;top:0;width:clamp(170px,22vw,270px);aspect-ratio:540/960;border-radius:22px;overflow:hidden;
+  box-shadow:0 40px 70px -30px rgba(40,20,120,.55),0 0 0 1px rgba(255,255,255,.4) inset;
+  transform:translateX(calc(-50% + var(--x))) translateZ(var(--z)) rotateY(var(--ry));transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.p0{--x:0px;--z:90px;--ry:0deg;z-index:5}
+.p1{--x:-58%;--z:-10px;--ry:24deg;z-index:4}.p2{--x:58%;--z:-10px;--ry:-24deg;z-index:4}
+.p3{--x:-108%;--z:-130px;--ry:32deg;z-index:3}.p4{--x:108%;--z:-130px;--ry:-32deg;z-index:3}
+.fan:not(.in) .poster{--x:0px!important;--ry:0deg!important}
+.qrfloat{position:absolute;right:1%;bottom:4%;z-index:9;width:200px;padding:14px;border-radius:20px;background:#fff;text-align:center;
+  box-shadow:0 30px 60px -20px rgba(40,20,120,.5),0 0 0 1px var(--line);transform:translateZ(220px)}
+.qrfloat svg{width:100%;display:block;border-radius:10px}
+.qrfloat p{margin:8px 0 0;font-size:12px;line-height:1.4;color:var(--muted)}
+.chip.c1{left:2%;top:14%}
+.pts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;list-style:none;padding:0;margin:0;color:var(--muted);font-size:15px;font-weight:500}
+.pts li{display:flex;align-items:center;gap:8px}
+.pts li::before{content:"";width:20px;height:20px;border-radius:6px;background:var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat;box-shadow:0 2px 0 var(--brand-ink)}
+a.card{display:block;text-decoration:none;color:inherit}
+.card .more{display:inline-block;margin-top:14px;font-weight:700;color:var(--brand)}
+/* screenshots row */
+.flow{display:flex;gap:26px;overflow-x:auto;padding:30px 6px 40px;scroll-snap-type:x mandatory;perspective:1400px}
+.flow figure{margin:0;flex:none;width:230px;scroll-snap-align:center}
+.flow img{width:100%;border-radius:20px;display:block;box-shadow:0 30px 50px -26px rgba(40,20,120,.55);transform:rotateY(-14deg);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.flow figure:hover img{transform:rotateY(0) translateY(-8px) scale(1.03)}
+/* closing band */
+.get{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:center;padding:56px;border-radius:28px;color:#e9e6fb;
+  background:linear-gradient(140deg,#1b1240,#2c1a6b 55%,#4b1d63);box-shadow:var(--sh-3);position:relative;overflow:hidden}
+.get h2{color:#fff}.get p{color:#c9c3ee;margin:14px 0 26px;font-size:18px}
+.get .qrcard{background:#fff;border-radius:22px;padding:16px;text-align:center;transform:perspective(900px) rotateY(-12deg) rotateX(4deg);transition:transform .6s;box-shadow:0 40px 70px -30px #000}
+.get .qrcard:hover{transform:none}
+.get .qrcard svg{width:100%;max-width:240px;display:block;margin:0 auto;border-radius:10px}
+.get .qrcard p{margin:10px 0 0;font-size:13px;color:#5d5878}
+/* guide pages */
+.ghero .wrap{text-align:left}
+.ghero h1{margin:0;max-width:20ch;font-size:clamp(34px,5vw,58px)}
+.ghero .lead{margin:20px 0 0}
+.crumb{display:block;font-size:14px;color:var(--muted);margin-bottom:18px}.crumb a{display:inline!important;color:var(--muted)}
+summary::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b4cf5' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")}
+.gbody{display:grid;grid-template-columns:1.35fr .65fr;gap:64px;align-items:start}
+.howto{list-style:none;padding:0;margin:0;counter-reset:h;display:grid;gap:16px}
+.howto li{counter-increment:h;display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-1)}
+.howto li::before{content:counter(h);display:grid;place-items:center;width:46px;height:46px;border-radius:13px;font:800 20px/1 "Sora",sans-serif;color:#fff;
+  background:linear-gradient(145deg,#8b5cf6,var(--brand));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 0 var(--brand-ink),0 14px 22px -8px rgba(107,76,245,.7)}
+.howto b{display:block;font:600 18px/1.35 "Sora",sans-serif;color:var(--ink);margin-bottom:4px}
+:lang(bn) .howto b{font-family:"Anek Bangla","Sora",sans-serif}
+.howto span{color:var(--muted)}
+.tip{margin-top:28px;padding:24px 26px;border-radius:18px;background:linear-gradient(160deg,#fff8e8,#fff3d6);border:1px solid #f3d9a4;box-shadow:var(--sh-1)}
+.tip h2{font-size:20px;margin-bottom:10px}
+.tip ul{margin:0;padding-left:20px;display:grid;gap:8px;color:#5b4a26}
+.side{position:sticky;top:100px;perspective:1400px}
+.side img{width:100%;max-width:300px;margin:0 auto;border-radius:24px;box-shadow:var(--sh-3);transform:rotateY(-16deg) rotateX(5deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.side:hover img{transform:none}
+@media(max-width:960px){
+  nav .lang{padding:6px 10px}
+  .fan{height:auto;aspect-ratio:auto;margin-top:40px;padding-bottom:20px}
+  .fan .stage-inner{position:relative;display:flex;justify-content:center}
+  .poster{position:relative;left:auto;transform:none!important;width:min(62vw,250px)}
+  .poster.p1,.poster.p2,.poster.p3,.poster.p4{display:none}
+  .qrfloat,.chip.c1{display:none}
+  .get{grid-template-columns:1fr;padding:30px 22px;gap:30px}
+  .gbody{grid-template-columns:1fr;gap:36px}.side{position:static}
+}
 """
 
 PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.3-9.7zM15.3 13.4l2.9 3-11 6.3c-.5.3-1 .3-1.4.1zM15.3 10.6 6.8 1.2c.4-.2.9-.2 1.4.1l10 5.7zM19.6 8l2.3 1.3c1.2.7 1.2 2.6 0 3.3L19.6 14l-3.2-3z"/></svg>'
@@ -308,16 +337,30 @@ def rel(lang, depth):
     return "../" * depth
 
 
+UI = {
+    "en": {"nav_guides": "Guides", "nav_feat": "Features", "nav_faq": "FAQ", "get_app": "Get the app",
+           "guides_tag": "Guides", "feat_tag": "Features", "shots_tag": "Screenshots", "faq_tag": "FAQ",
+           "product": "QRify", "app": "App", "more_products": "More products", "steps_tag": "Step by step"},
+    "bn": {"nav_guides": "গাইড", "nav_feat": "ফিচার", "nav_faq": "প্রশ্ন", "get_app": "অ্যাপটি নিন",
+           "guides_tag": "গাইড", "feat_tag": "ফিচার", "shots_tag": "স্ক্রিনশট", "faq_tag": "প্রশ্ন ও উত্তর",
+           "product": "QRify", "app": "অ্যাপ", "more_products": "আরও প্রোডাক্ট", "steps_tag": "ধাপে ধাপে"},
+}
+MORE = [("HRM Craft", "hrm/"), ("StoreCraft", "storecraft/"), ("Face Defender", "face-defender/"), ("CraftBot", "craftbot/"), ("Cameriqo", "cameriqo/")]
+
+
 def btn(t, src, root):
-    return f'<a class="btn" href="{e(play(src))}" rel="noopener">{PLAY_ICON}<span><small>{e(t["get"])}</small><b>{e(t["gp"])}</b></span></a>'
+    return f'<a class="btn play" href="{e(play(src))}" rel="noopener">{PLAY_ICON}<span><small>{e(t["get"])}</small><b>{e(t["gp"])}</b></span></a>'
 
 
 def page(lang, slug, title, desc, body, ld, depth):
-    t = T[lang]
+    t, u = T[lang], UI[lang]
     r = rel(lang, depth)  # path back to /qrify/
     other = url_for(t["other"], slug)
     alt_en, alt_bn = url_for("en", slug), url_for("bn", slug)
     home = r + ("bn/" if lang == "bn" else "")
+    site = r + "../"
+    more = "".join(f'<a href="{site}{p}">{e(n)}</a>' for n, p in MORE)
+    guide_links = "".join(f'<a href="{home}{g["slug"]}/">{e(g[lang]["card"][0])}</a>' for g in GUIDES)
     return f"""<!doctype html>
 <html lang="{t['htmllang']}">
 <head>
@@ -340,21 +383,37 @@ def page(lang, slug, title, desc, body, ld, depth):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="{r}logo.png">
 <link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&family=Anek+Bangla:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{site}shared/product.css">
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
 <header><div class="wrap">
-<a class="wm" href="{home}"><img src="{r}logo.png" alt="" width="32" height="32">QRify</a>
+<a class="wm" href="{home}"><img src="{r}logo.png" alt="" width="34" height="34">QRify</a>
+<nav aria-label="Main">
+<a href="{home}#guides">{e(u['nav_guides'])}</a>
+<a href="{home}#features">{e(u['nav_feat'])}</a>
+<a href="{home}#faq">{e(u['nav_faq'])}</a>
 <a class="lang" href="{other}" hreflang="{t['other']}" lang="{t['other']}">{t['other_label']}</a>
+<a class="btn" href="{e(play('nav_' + lang))}" rel="noopener">{e(u['get_app'])}</a>
+</nav>
 </div></header>
 <main>
 {body}
 </main>
 <footer><div class="wrap">
-<span>© 2026 {e(t['foot_made'])}</span>
-<span><a href="{home}">{e(t['home'])}</a> · <a href="{r}../">{e(t['foot_dev'])}</a></span>
+<div class="f-top">
+<div class="f-brand"><span class="wm"><img src="{r}logo.png" alt="" width="34" height="34">QRify</span><p>{e(t['cta_p'])}</p>{btn(t, 'footer_' + lang, r)}</div>
+<nav class="f-col" aria-label="{e(u['nav_guides'])}"><h4>{e(u['nav_guides'])}</h4>{guide_links}</nav>
+<nav class="f-col" aria-label="{e(u['app'])}"><h4>{e(u['app'])}</h4><a href="{home}#features">{e(u['nav_feat'])}</a><a href="{home}#faq">{e(u['nav_faq'])}</a><a href="{other}" hreflang="{t['other']}" lang="{t['other']}">{t['other_label']}</a></nav>
+<nav class="f-col" aria-label="{e(u['more_products'])}"><h4>{e(u['more_products'])}</h4>{more}</nav>
+</div>
+<div class="f-bottom"><span>© 2026 QRify · <a href="https://www.intellicrafttechnologies.com/" target="_blank" rel="noopener">IntelliCraft Technologies</a></span><a href="{site}" target="_blank" rel="noopener">{e(t['foot_dev'])} ↗</a></div>
 </div></footer>
+<script src="{site}shared/product.js"></script>
 </body>
 </html>
 """
@@ -377,31 +436,44 @@ def app_ld(lang):
     }
 
 
+def qr_svg(t, r):
+    return QR_SVG.replace('href="logo.png"', f'href="{r}logo.png"').replace("<svg ", f'<svg role="img" aria-label="{e(t["qr_note"])}" ', 1)
+
+
 def build_home(lang):
-    t = T[lang]
+    t, u = T[lang], UI[lang]
     depth = 1 if lang == "bn" else 0
     r = rel(lang, depth)
-    qr = QR_SVG.replace('href="logo.png"', f'href="{r}logo.png"').replace("<svg ", f'<svg role="img" aria-label="{e(t["qr_note"])}" ', 1)
+    qr = qr_svg(t, r)
+    order = [(0, "p0"), (1, "p1"), (3, "p2"), (5, "p3"), (2, "p4")]  # which screenshot sits where in the fan
+    posters = "".join(f'<div class="poster {c}"><img src="{r}shots/s{i+1}.webp" alt="{e(t["shots_alt"][i])}" width="540" height="960"{"" if c == "p0" else " loading=\"lazy\""} decoding="async"></div>' for i, c in order)
     cards = "".join(
-        f'<a class="card" href="{g["slug"]}/"><div class="ico">{g["ico"]}</div><h3>{e(g[lang]["card"][0])}</h3><p>{e(g[lang]["card"][1])}</p><span class="more">{e(t["read"])}</span></a>'
+        f'<a class="card" data-tilt="8" href="{g["slug"]}/"><div class="ico3d lift">{g["ico"]}</div><h3 class="lift">{e(g[lang]["card"][0])}</h3><p>{e(g[lang]["card"][1])}</p><span class="more">{e(t["read"])}</span></a>'
         for g in GUIDES)
-    feats = "".join(f'<div class="card"><div class="ico">{i}</div><h3>{e(h)}</h3><p>{e(p)}</p></div>' for i, h, p in t["feats"])
-    shots = "".join(f'<img src="{r}shots/s{i+1}.webp" alt="{e(a)}" width="540" height="960" loading="lazy" decoding="async">' for i, a in enumerate(t["shots_alt"]))
+    feats = "".join(f'<div class="card" data-tilt="8"><div class="ico3d lift">{i}</div><h3 class="lift">{e(h)}</h3><p>{e(p)}</p></div>' for i, h, p in t["feats"])
+    shots = "".join(f'<figure><img src="{r}shots/s{i+1}.webp" alt="{e(a)}" width="540" height="960" loading="lazy" decoding="async"></figure>' for i, a in enumerate(t["shots_alt"]))
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in t["faq"])
     pts = "".join(f"<li>{e(p)}</li>" for p in t["hero_pts"])
     body = f"""<section class="hero"><div class="wrap">
-<div><span class="tag">{e(t['hero_tag'])}</span>
-<h1>{e(t['hero_h1'])}</h1>
+<span class="eyebrow"><i></i>{e(t['hero_tag'])}</span>
+<h1><span class="hl">{e(t['hero_h1'])}</span></h1>
 <p class="lead">{e(t['hero_lead'])}</p>
-{btn(t, 'home_' + lang, r)}
-<ul class="pts">{pts}</ul></div>
+<div class="cta">{btn(t, 'home_' + lang, r)}</div>
+<span class="free">{e(t['free'])}</span>
+<div class="stage fan"><div class="stage-inner">{posters}
+<div class="qrfloat">{qr}<p>{e(t['qr_note'])}</p></div>
+<div class="chip c1"><span class="ci">✓</span><span><b>{e(t['hero_pts'][0])}</b><small>{e(t['hero_pts'][1])}</small></span></div>
+</div></div>
+</div><div class="hero-fade"></div></section>
+<div class="trust"><div class="wrap"><ul class="pts">{pts}</ul></div></div>
+<section id="guides"><div class="wrap"><div class="sec-head"><span class="ftag">{e(u['guides_tag'])}</span><h2>{e(t['guides_h'])}</h2></div><div class="cards3">{cards}</div></div></section>
+<section id="features" class="alt-bg"><div class="wrap"><div class="sec-head"><span class="ftag">{e(u['feat_tag'])}</span><h2>{e(t['feat_h'])}</h2></div><div class="cards3">{feats}</div></div></section>
+<section><div class="wrap"><div class="sec-head" style="margin-bottom:10px"><span class="ftag">{e(u['shots_tag'])}</span><h2>{e(t['shots_h'])}</h2></div><div class="flow">{shots}</div></div></section>
+<section id="faq" class="alt-bg"><div class="wrap faq"><div class="sec-head"><span class="ftag">{e(u['faq_tag'])}</span><h2>{e(t['faq_h'])}</h2></div>{faq}</div></section>
+<section><div class="wrap"><div class="get">
+<div><h2>{e(t['cta_h'])}</h2><p>{e(t['cta_p'])}</p>{btn(t, 'home_bottom_' + lang, r)}</div>
 <div class="qrcard">{qr}<p>{e(t['qr_note'])}</p></div>
-</div></section>
-<section><div class="wrap"><h2>{e(t['guides_h'])}</h2><div class="grid3">{cards}</div></div></section>
-<section><div class="wrap"><h2>{e(t['feat_h'])}</h2><div class="grid3">{feats}</div></div></section>
-<section><div class="wrap"><h2>{e(t['shots_h'])}</h2><div class="shots">{shots}</div></div></section>
-<section><div class="wrap narrow"><h2>{e(t['faq_h'])}</h2>{faq}
-<div class="cta"><h2>{e(t['cta_h'])}</h2><p>{e(t['cta_p'])}</p>{btn(t, 'home_bottom_' + lang, r)}</div></div></section>"""
+</div></div></section>"""
     ld = {"@context": "https://schema.org", "@graph": [
         app_ld(lang),
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]},
@@ -412,26 +484,32 @@ def build_home(lang):
 
 
 def build_guide(lang, g):
-    t = T[lang]
+    t, u = T[lang], UI[lang]
     c = g[lang]
     depth = 2 if lang == "bn" else 1
     r = rel(lang, depth)
     home = r + ("bn/" if lang == "bn" else "")
-    steps = "".join(f"<li><b>{e(h)}</b>{e(p)}</li>" for h, p in c["steps"])
+    steps = "".join(f"<li><div><b>{e(h)}</b><span>{e(p)}</span></div></li>" for h, p in c["steps"])
     tips = "".join(f"<li>{e(x)}</li>" for x in c["tips"])
     others = "".join(
-        f'<a class="card" href="../{o["slug"]}/"><div class="ico">{o["ico"]}</div><h3>{e(o[lang]["card"][0])}</h3><p>{e(o[lang]["card"][1])}</p></a>'
+        f'<a class="card" data-tilt="8" href="../{o["slug"]}/"><div class="ico3d lift">{o["ico"]}</div><h3 class="lift">{e(o[lang]["card"][0])}</h3><p>{e(o[lang]["card"][1])}</p><span class="more">{e(t["read"])}</span></a>'
         for o in GUIDES if o is not g)
-    body = f"""<article class="wrap narrow">
-<nav class="crumb" aria-label="Breadcrumb"><a href="{home}">QRify</a> › {e(t['guides'])}</nav>
+    body = f"""<section class="hero ghero"><div class="wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="{home}">QRify</a> › {e(t['guides'])} · {e(t['minutes'])}</nav>
+<span class="eyebrow"><i></i>{g['ico']} {e(u['steps_tag'])}</span>
 <h1>{e(c['h1'])}</h1>
 <p class="lead">{e(c['intro'])}</p>
-<img class="fig" src="{r}shots/{g['shot']}.webp" alt="{e(c['card'][0])} · QRify" width="540" height="960" loading="lazy" decoding="async">
-<ol class="steps">{steps}</ol>
-<div class="tip"><h2>{e(t['tips'])}</h2><ul>{tips}</ul></div>
-<div class="cta"><h2>{e(t['cta_h'])}</h2><p>{e(t['cta_p'])}</p>{btn(t, g['slug'] + '_' + lang, r)}</div>
-<h2>{e(t['more_h'])}</h2><div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:24px">{others}</div>
-</article>"""
+</div></section>
+<section style="padding-top:20px"><div class="wrap gbody">
+<div><ol class="howto">{steps}</ol>
+<div class="tip"><h2>💡 {e(t['tips'])}</h2><ul>{tips}</ul></div></div>
+<div class="side"><img src="{r}shots/{g['shot']}.webp" alt="{e(c['card'][0])} · QRify" width="540" height="960" loading="lazy" decoding="async"></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><div class="get">
+<div><h2>{e(t['cta_h'])}</h2><p>{e(t['cta_p'])}</p>{btn(t, g['slug'] + '_' + lang, r)}</div>
+<div class="qrcard">{qr_svg(t, r)}<p>{e(t['qr_note'])}</p></div>
+</div></div></section>
+<section class="alt-bg"><div class="wrap"><div class="sec-head"><span class="ftag">{e(u['guides_tag'])}</span><h2>{e(t['more_h'])}</h2></div><div class="cards3" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">{others}</div></div></section>"""
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "HowTo", "name": c["h1"], "description": c["desc"], "inLanguage": lang,
          "tool": [{"@type": "HowToTool", "name": "QRify (Android)"}],

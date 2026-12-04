@@ -20,82 +20,133 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../../logo.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&family=Anek+Bangla:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../shared/product.css">
 <style>
-:root{--bg:#fbfaff;--card:#fff;--ink:#1b1736;--muted:#5d5878;--line:#e7e3f5;--brand:#6b4cf5;--brand2:#ff5f93;--soft:#f1edff;--tip:#fff7e6;--tipline:#f3d9a4}
-@media (prefers-color-scheme:dark){:root{--bg:#0f0d1c;--card:#191630;--ink:#ecebf7;--muted:#a9a5c4;--line:#2c2850;--brand:#9d86ff;--brand2:#ff7fa8;--soft:#221d42;--tip:#2a2314;--tipline:#5a4724}}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali","Noto Sans",sans-serif}
-:lang(bn) body,body:lang(bn){line-height:1.8}
-a{color:var(--brand)}img{max-width:100%;height:auto}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}.narrow{max-width:720px}
-header{border-bottom:1px solid var(--line);background:var(--card)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
-.wm{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
-.wm img{width:32px;height:32px;border-radius:8px}
-.lang{font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:99px;color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:14px;box-shadow:0 8px 24px -10px var(--brand)}
-.btn svg{width:22px;height:22px;flex:none}
-.btn small{display:block;font-weight:500;font-size:12px;opacity:.9;line-height:1.2}.btn b{display:block;line-height:1.2}
-.hero{padding:48px 0 40px}
-.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 16px;letter-spacing:-.02em}
-:lang(bn) h1{letter-spacing:0;line-height:1.3}
-.lead{font-size:19px;color:var(--muted);margin:0 0 24px}
-.tag{display:inline-block;background:var(--soft);color:var(--brand);font-weight:700;font-size:14px;padding:5px 12px;border-radius:99px;margin-bottom:14px}
-.qrcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;text-align:center;box-shadow:0 20px 50px -30px rgba(60,30,160,.5)}
-.qrcard svg{width:100%;max-width:280px;display:block;margin:0 auto;border-radius:12px}
-.qrcard p{margin:12px 0 0;font-size:15px;color:var(--muted)}
-.pts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:15px;color:var(--muted)}
-.pts li::before{content:"✓ ";color:#1fae7a;font-weight:800}
-section{padding:40px 0}
-h2{font-size:clamp(24px,3.4vw,32px);line-height:1.25;margin:0 0 20px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;color:var(--ink);display:block}
-a.card:hover{border-color:var(--brand)}
-.card .ico{font-size:30px}.card h3{margin:8px 0 6px;font-size:20px}.card p{margin:0;color:var(--muted);font-size:16px}
-.card .more{display:inline-block;margin-top:12px;color:var(--brand);font-weight:700}
-.shots{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
-.shots img{width:200px;flex:none;border-radius:14px;scroll-snap-align:start;border:1px solid var(--line)}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
-summary{font-weight:700;cursor:pointer}details p{margin:10px 0 0;color:var(--muted)}
-.crumb{font-size:14px;color:var(--muted);padding-top:20px}.crumb a{color:var(--muted)}
-article h1{margin-top:12px}
-ol.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 24px}
-ol.steps li{counter-increment:s;position:relative;padding:0 0 18px 52px}
-ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--brand);font-weight:800;display:grid;place-items:center}
-ol.steps b{display:block}
-.tip{background:var(--tip);border:1px solid var(--tipline);border-radius:14px;padding:16px 18px;margin:24px 0}
-.tip h2{font-size:19px;margin:0 0 6px}.tip ul{margin:0;padding-left:20px}
-.fig{float:right;width:220px;margin:0 0 16px 24px;border-radius:16px;border:1px solid var(--line)}
-.cta{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin:32px 0;text-align:center;clear:both}
-.cta h2{font-size:22px;margin:0 0 6px}.cta p{margin:0 0 16px;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:15px;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
-footer a{color:var(--muted)}
-@media (max-width:760px){.hero .wrap{grid-template-columns:1fr;gap:28px}.grid3{grid-template-columns:1fr}.fig{float:none;display:block;margin:0 auto 20px;width:200px}.hero{padding-top:28px}}
+:root{--brand:#6b4cf5;--brand-2:#ff5f93;--brand-ink:#3f25b8;--brand-soft:#f1edff}
+body:lang(bn),:lang(bn) body{font-family:"Hind Siliguri","Inter",system-ui,sans-serif;line-height:1.8}
+:lang(bn) h1,:lang(bn) h2,:lang(bn) h3,:lang(bn) summary{font-family:"Anek Bangla","Sora",sans-serif;letter-spacing:0}
+:lang(bn) h1{line-height:1.2}
+.hero{background:linear-gradient(180deg,#f1edff 0%,#fff 62%)}
+.hl{background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wm{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 23px/1 "Sora",sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.wm img{width:34px;height:34px;border-radius:9px}
+footer .wm{color:#fff}
+nav .lang{display:inline-flex!important;padding:7px 13px;border:1px solid var(--line);border-radius:10px;font-weight:600;color:var(--ink);background:#fff}
+.btn.play{padding:11px 22px 11px 18px;gap:12px;text-align:left;line-height:1.15}
+.btn.play svg{width:22px;height:22px;flex:none}
+.btn.play small{display:block;font:500 11.5px/1.2 "Inter",sans-serif;opacity:.9}
+.btn.play b{display:block;font:700 17px/1.2 "Inter",sans-serif}
+.btn{background:linear-gradient(135deg,var(--brand),#8b5cf6 55%,var(--brand-2))}
+.btn:hover{background:linear-gradient(135deg,var(--brand-ink),var(--brand) 60%,var(--brand-2))}
+.free{display:block;margin-top:14px;color:var(--muted);font-size:14px}
+/* 3D coverflow of the store images */
+.fan{position:relative;height:clamp(380px,46vw,560px);max-width:1080px;margin:56px auto 0;perspective:1600px}
+.fan .stage-inner{position:absolute;inset:0;transform-style:preserve-3d}
+.poster{position:absolute;left:50%;top:0;width:clamp(170px,22vw,270px);aspect-ratio:540/960;border-radius:22px;overflow:hidden;
+  box-shadow:0 40px 70px -30px rgba(40,20,120,.55),0 0 0 1px rgba(255,255,255,.4) inset;
+  transform:translateX(calc(-50% + var(--x))) translateZ(var(--z)) rotateY(var(--ry));transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.p0{--x:0px;--z:90px;--ry:0deg;z-index:5}
+.p1{--x:-58%;--z:-10px;--ry:24deg;z-index:4}.p2{--x:58%;--z:-10px;--ry:-24deg;z-index:4}
+.p3{--x:-108%;--z:-130px;--ry:32deg;z-index:3}.p4{--x:108%;--z:-130px;--ry:-32deg;z-index:3}
+.fan:not(.in) .poster{--x:0px!important;--ry:0deg!important}
+.qrfloat{position:absolute;right:1%;bottom:4%;z-index:9;width:200px;padding:14px;border-radius:20px;background:#fff;text-align:center;
+  box-shadow:0 30px 60px -20px rgba(40,20,120,.5),0 0 0 1px var(--line);transform:translateZ(220px)}
+.qrfloat svg{width:100%;display:block;border-radius:10px}
+.qrfloat p{margin:8px 0 0;font-size:12px;line-height:1.4;color:var(--muted)}
+.chip.c1{left:2%;top:14%}
+.pts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;list-style:none;padding:0;margin:0;color:var(--muted);font-size:15px;font-weight:500}
+.pts li{display:flex;align-items:center;gap:8px}
+.pts li::before{content:"";width:20px;height:20px;border-radius:6px;background:var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat;box-shadow:0 2px 0 var(--brand-ink)}
+a.card{display:block;text-decoration:none;color:inherit}
+.card .more{display:inline-block;margin-top:14px;font-weight:700;color:var(--brand)}
+/* screenshots row */
+.flow{display:flex;gap:26px;overflow-x:auto;padding:30px 6px 40px;scroll-snap-type:x mandatory;perspective:1400px}
+.flow figure{margin:0;flex:none;width:230px;scroll-snap-align:center}
+.flow img{width:100%;border-radius:20px;display:block;box-shadow:0 30px 50px -26px rgba(40,20,120,.55);transform:rotateY(-14deg);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.flow figure:hover img{transform:rotateY(0) translateY(-8px) scale(1.03)}
+/* closing band */
+.get{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:center;padding:56px;border-radius:28px;color:#e9e6fb;
+  background:linear-gradient(140deg,#1b1240,#2c1a6b 55%,#4b1d63);box-shadow:var(--sh-3);position:relative;overflow:hidden}
+.get h2{color:#fff}.get p{color:#c9c3ee;margin:14px 0 26px;font-size:18px}
+.get .qrcard{background:#fff;border-radius:22px;padding:16px;text-align:center;transform:perspective(900px) rotateY(-12deg) rotateX(4deg);transition:transform .6s;box-shadow:0 40px 70px -30px #000}
+.get .qrcard:hover{transform:none}
+.get .qrcard svg{width:100%;max-width:240px;display:block;margin:0 auto;border-radius:10px}
+.get .qrcard p{margin:10px 0 0;font-size:13px;color:#5d5878}
+/* guide pages */
+.ghero .wrap{text-align:left}
+.ghero h1{margin:0;max-width:20ch;font-size:clamp(34px,5vw,58px)}
+.ghero .lead{margin:20px 0 0}
+.crumb{display:block;font-size:14px;color:var(--muted);margin-bottom:18px}.crumb a{display:inline!important;color:var(--muted)}
+summary::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b4cf5' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")}
+.gbody{display:grid;grid-template-columns:1.35fr .65fr;gap:64px;align-items:start}
+.howto{list-style:none;padding:0;margin:0;counter-reset:h;display:grid;gap:16px}
+.howto li{counter-increment:h;display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-1)}
+.howto li::before{content:counter(h);display:grid;place-items:center;width:46px;height:46px;border-radius:13px;font:800 20px/1 "Sora",sans-serif;color:#fff;
+  background:linear-gradient(145deg,#8b5cf6,var(--brand));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 0 var(--brand-ink),0 14px 22px -8px rgba(107,76,245,.7)}
+.howto b{display:block;font:600 18px/1.35 "Sora",sans-serif;color:var(--ink);margin-bottom:4px}
+:lang(bn) .howto b{font-family:"Anek Bangla","Sora",sans-serif}
+.howto span{color:var(--muted)}
+.tip{margin-top:28px;padding:24px 26px;border-radius:18px;background:linear-gradient(160deg,#fff8e8,#fff3d6);border:1px solid #f3d9a4;box-shadow:var(--sh-1)}
+.tip h2{font-size:20px;margin-bottom:10px}
+.tip ul{margin:0;padding-left:20px;display:grid;gap:8px;color:#5b4a26}
+.side{position:sticky;top:100px;perspective:1400px}
+.side img{width:100%;max-width:300px;margin:0 auto;border-radius:24px;box-shadow:var(--sh-3);transform:rotateY(-16deg) rotateX(5deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.side:hover img{transform:none}
+@media(max-width:960px){
+  nav .lang{padding:6px 10px}
+  .fan{height:auto;aspect-ratio:auto;margin-top:40px;padding-bottom:20px}
+  .fan .stage-inner{position:relative;display:flex;justify-content:center}
+  .poster{position:relative;left:auto;transform:none!important;width:min(62vw,250px)}
+  .poster.p1,.poster.p2,.poster.p3,.poster.p4{display:none}
+  .qrfloat,.chip.c1{display:none}
+  .get{grid-template-columns:1fr;padding:30px 22px;gap:30px}
+  .gbody{grid-template-columns:1fr;gap:36px}.side{position:static}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "Wi-Fi এর QR কোড বানাবেন যেভাবে", "description": "Wi-Fi এর QR কোড বানান, অতিথিরা পাসওয়ার্ড টাইপ না করেই স্ক্যান করে কানেক্ট হবে। লোগো বসিয়ে প্রিন্ট করুন। QRify অ্যাপ দিয়ে ফ্রি বাংলা গাইড।", "inLanguage": "bn", "tool": [{"@type": "HowToTool", "name": "QRify (Android)"}], "step": [{"@type": "HowToStep", "position": 1, "name": "QR Generator খুলে WiFi বাছুন", "text": "QRify এ QR Generator এ চাপ দিন, তারপর WiFi বেছে নিন।"}, {"@type": "HowToStep", "position": 2, "name": "নেটওয়ার্কের নাম লিখুন", "text": "Network Name (SSID) ঠিক যেভাবে ফোনে দেখায়, সেভাবেই লিখুন। বড় হাতের আর ছোট হাতের অক্ষরের পার্থক্য আছে।"}, {"@type": "HowToStep", "position": 3, "name": "পাসওয়ার্ড আর সিকিউরিটি টাইপ দিন", "text": "পাসওয়ার্ড লিখে Security Type বাছুন: প্রায় সব রাউটারের জন্য WPA (WPA2, WPA3 এর জন্যও এটাই), খুব পুরোনো রাউটার হলে WEP, আর পাসওয়ার্ড ছাড়া নেটওয়ার্ক হলে None। নেটওয়ার্ক লুকানো থাকলে Hidden network এ টিক দিন।"}, {"@type": "HowToStep", "position": 4, "name": "Generate QR Code চাপুন", "text": "নিচে Wi-Fi এর QR চলে আসবে।"}, {"@type": "HowToStep", "position": 5, "name": "লোগো বা Wi-Fi আইকন দিন", "text": "Logo ট্যাবে দোকানের লোগো দিন, অথবা Wi-Fi আইকন বাছুন, যাতে দেখেই বোঝা যায় কোডটা কিসের।"}, {"@type": "HowToStep", "position": 6, "name": "সেভ করে লাগিয়ে দিন", "text": "সেভ করে প্রিন্ট করুন, কাউন্টারের পাশে বা দেয়ালে লাগান। অতিথিরা ক্যামেরা দিয়ে স্ক্যান করে Join বা Connect চাপলেই হবে।"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "QRify", "item": "https://nasirsunny50.github.io/qrify/bn/"}, {"@type": "ListItem", "position": 2, "name": "Wi-Fi এর QR কোড বানাবেন যেভাবে", "item": "https://nasirsunny50.github.io/qrify/bn/wifi-qr-code/"}]}, {"@type": "SoftwareApplication", "name": "QRify: Logo QR Code Maker", "operatingSystem": "Android", "applicationCategory": "UtilitiesApplication", "description": "দোকানের লোগো আর ব্র্যান্ডের রঙ দিয়ে QR কোড বানান: মেনু, Wi-Fi, বিকাশ/নগদ নম্বর বা ফেসবুক পেজের জন্য। ফ্রি, বিজ্ঞাপন নেই। QR আর বারকোড স্ক্যানও করে।", "image": "https://nasirsunny50.github.io/qrify/logo-512.png", "downloadUrl": "https://play.google.com/store/apps/details?id=com.intellicraft.qrify", "installUrl": "https://play.google.com/store/apps/details?id=com.intellicraft.qrify", "inLanguage": "bn", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "IntelliCraft Technologies", "url": "https://www.intellicrafttechnologies.com/"}}]}</script>
 </head>
 <body>
 <header><div class="wrap">
-<a class="wm" href="../../bn/"><img src="../../logo.png" alt="" width="32" height="32">QRify</a>
+<a class="wm" href="../../bn/"><img src="../../logo.png" alt="" width="34" height="34">QRify</a>
+<nav aria-label="Main">
+<a href="../../bn/#guides">গাইড</a>
+<a href="../../bn/#features">ফিচার</a>
+<a href="../../bn/#faq">প্রশ্ন</a>
 <a class="lang" href="https://nasirsunny50.github.io/qrify/wifi-qr-code/" hreflang="en" lang="en">English</a>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.intellicraft.qrify&amp;referrer=utm_source%3Dnasirsunny50.github.io%26utm_medium%3Dnav_bn" rel="noopener">অ্যাপটি নিন</a>
+</nav>
 </div></header>
 <main>
-<article class="wrap narrow">
-<nav class="crumb" aria-label="Breadcrumb"><a href="../../bn/">QRify</a> › গাইড</nav>
+<section class="hero ghero"><div class="wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../bn/">QRify</a> › গাইড · ৩ মিনিটে পড়া যায়</nav>
+<span class="eyebrow"><i></i>📶 ধাপে ধাপে</span>
 <h1>Wi-Fi এর QR কোড বানাবেন যেভাবে</h1>
 <p class="lead">প্রত্যেক অতিথিকে বানান করে Wi-Fi পাসওয়ার্ড বলা বিরক্তিকর। Wi-Fi QR থাকলে তারা শুধু ক্যামেরা ধরেই কানেক্ট হয়ে যায়। QRify দিয়ে লোগোসহ এমন QR বানানোর নিয়ম নিচে দেওয়া হলো।</p>
-<img class="fig" src="../../shots/s2.webp" alt="Wi-Fi QR কোড · QRify" width="540" height="960" loading="lazy" decoding="async">
-<ol class="steps"><li><b>QR Generator খুলে WiFi বাছুন</b>QRify এ QR Generator এ চাপ দিন, তারপর WiFi বেছে নিন।</li><li><b>নেটওয়ার্কের নাম লিখুন</b>Network Name (SSID) ঠিক যেভাবে ফোনে দেখায়, সেভাবেই লিখুন। বড় হাতের আর ছোট হাতের অক্ষরের পার্থক্য আছে।</li><li><b>পাসওয়ার্ড আর সিকিউরিটি টাইপ দিন</b>পাসওয়ার্ড লিখে Security Type বাছুন: প্রায় সব রাউটারের জন্য WPA (WPA2, WPA3 এর জন্যও এটাই), খুব পুরোনো রাউটার হলে WEP, আর পাসওয়ার্ড ছাড়া নেটওয়ার্ক হলে None। নেটওয়ার্ক লুকানো থাকলে Hidden network এ টিক দিন।</li><li><b>Generate QR Code চাপুন</b>নিচে Wi-Fi এর QR চলে আসবে।</li><li><b>লোগো বা Wi-Fi আইকন দিন</b>Logo ট্যাবে দোকানের লোগো দিন, অথবা Wi-Fi আইকন বাছুন, যাতে দেখেই বোঝা যায় কোডটা কিসের।</li><li><b>সেভ করে লাগিয়ে দিন</b>সেভ করে প্রিন্ট করুন, কাউন্টারের পাশে বা দেয়ালে লাগান। অতিথিরা ক্যামেরা দিয়ে স্ক্যান করে Join বা Connect চাপলেই হবে।</li></ol>
-<div class="tip"><h2>কাজের টিপস</h2><ul><li>এমন একটা ফোনে টেস্ট করুন যেটা আগে কখনো এই Wi-Fi এ যুক্ত হয়নি। যে ফোনে পাসওয়ার্ড আগে থেকেই সেভ আছে, সেটা ভুলটা ধরতে দেয় না।</li><li>Wi-Fi পাসওয়ার্ড বদলালে নতুন QR বানান। পুরোনোটা আর কাজ করবে না।</li><li>দোকান বা ক্যাফের জন্য আলাদা গেস্ট নেটওয়ার্ক রাখা মূল নেটওয়ার্ক দেওয়ার চেয়ে নিরাপদ।</li><li>রাউটারের অ্যাডমিন পাসওয়ার্ড কখনো QR এ দেবেন না, শুধু Wi-Fi এর পাসওয়ার্ড।</li></ul></div>
-<div class="cta"><h2>প্রথম লোগো QR টা বানিয়ে ফেলুন</h2><p>Android এ ফ্রি। বিজ্ঞাপন নেই, অ্যাকাউন্ট লাগে না।</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.intellicraft.qrify&amp;referrer=utm_source%3Dnasirsunny50.github.io%26utm_medium%3Dwifi-qr-code_bn" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.3-9.7zM15.3 13.4l2.9 3-11 6.3c-.5.3-1 .3-1.4.1zM15.3 10.6 6.8 1.2c.4-.2.9-.2 1.4.1l10 5.7zM19.6 8l2.3 1.3c1.2.7 1.2 2.6 0 3.3L19.6 14l-3.2-3z"/></svg><span><small>ডাউনলোড করুন</small><b>Google Play থেকে</b></span></a></div>
-<h2>আরও গাইড</h2><div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:24px"><a class="card" href="../logo-qr-code/"><div class="ico">🖼️</div><h3>লোগোসহ QR কোড</h3><p>QR কোডের মাঝখানে দোকানের লোগো বসান, রঙ মেলান নিজের ব্র্যান্ডের সাথে।</p></a><a class="card" href="../menu-qr-code/"><div class="ico">🍽️</div><h3>রেস্টুরেন্টের মেনু QR</h3><p>মেনু অনলাইনে রেখে লিংকটা লোগোসহ QR বানান, প্রতিটা টেবিলে রেখে দিন।</p></a></div>
-</article>
+</div></section>
+<section style="padding-top:20px"><div class="wrap gbody">
+<div><ol class="howto"><li><div><b>QR Generator খুলে WiFi বাছুন</b><span>QRify এ QR Generator এ চাপ দিন, তারপর WiFi বেছে নিন।</span></div></li><li><div><b>নেটওয়ার্কের নাম লিখুন</b><span>Network Name (SSID) ঠিক যেভাবে ফোনে দেখায়, সেভাবেই লিখুন। বড় হাতের আর ছোট হাতের অক্ষরের পার্থক্য আছে।</span></div></li><li><div><b>পাসওয়ার্ড আর সিকিউরিটি টাইপ দিন</b><span>পাসওয়ার্ড লিখে Security Type বাছুন: প্রায় সব রাউটারের জন্য WPA (WPA2, WPA3 এর জন্যও এটাই), খুব পুরোনো রাউটার হলে WEP, আর পাসওয়ার্ড ছাড়া নেটওয়ার্ক হলে None। নেটওয়ার্ক লুকানো থাকলে Hidden network এ টিক দিন।</span></div></li><li><div><b>Generate QR Code চাপুন</b><span>নিচে Wi-Fi এর QR চলে আসবে।</span></div></li><li><div><b>লোগো বা Wi-Fi আইকন দিন</b><span>Logo ট্যাবে দোকানের লোগো দিন, অথবা Wi-Fi আইকন বাছুন, যাতে দেখেই বোঝা যায় কোডটা কিসের।</span></div></li><li><div><b>সেভ করে লাগিয়ে দিন</b><span>সেভ করে প্রিন্ট করুন, কাউন্টারের পাশে বা দেয়ালে লাগান। অতিথিরা ক্যামেরা দিয়ে স্ক্যান করে Join বা Connect চাপলেই হবে।</span></div></li></ol>
+<div class="tip"><h2>💡 কাজের টিপস</h2><ul><li>এমন একটা ফোনে টেস্ট করুন যেটা আগে কখনো এই Wi-Fi এ যুক্ত হয়নি। যে ফোনে পাসওয়ার্ড আগে থেকেই সেভ আছে, সেটা ভুলটা ধরতে দেয় না।</li><li>Wi-Fi পাসওয়ার্ড বদলালে নতুন QR বানান। পুরোনোটা আর কাজ করবে না।</li><li>দোকান বা ক্যাফের জন্য আলাদা গেস্ট নেটওয়ার্ক রাখা মূল নেটওয়ার্ক দেওয়ার চেয়ে নিরাপদ।</li><li>রাউটারের অ্যাডমিন পাসওয়ার্ড কখনো QR এ দেবেন না, শুধু Wi-Fi এর পাসওয়ার্ড।</li></ul></div></div>
+<div class="side"><img src="../../shots/s2.webp" alt="Wi-Fi QR কোড · QRify" width="540" height="960" loading="lazy" decoding="async"></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><div class="get">
+<div><h2>প্রথম লোগো QR টা বানিয়ে ফেলুন</h2><p>Android এ ফ্রি। বিজ্ঞাপন নেই, অ্যাকাউন্ট লাগে না।</p><a class="btn play" href="https://play.google.com/store/apps/details?id=com.intellicraft.qrify&amp;referrer=utm_source%3Dnasirsunny50.github.io%26utm_medium%3Dwifi-qr-code_bn" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.3-9.7zM15.3 13.4l2.9 3-11 6.3c-.5.3-1 .3-1.4.1zM15.3 10.6 6.8 1.2c.4-.2.9-.2 1.4.1l10 5.7zM19.6 8l2.3 1.3c1.2.7 1.2 2.6 0 3.3L19.6 14l-3.2-3z"/></svg><span><small>ডাউনলোড করুন</small><b>Google Play থেকে</b></span></a></div>
+<div class="qrcard"><svg role="img" aria-label="এই QR কোডেও লোগো বসানো আছে। ফোনের ক্যামেরা দিয়ে স্ক্যান করলে Google Play তে QRify খুলবে।" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 53 53" shape-rendering="crispEdges"><rect width="53" height="53" fill="#fff"/><path fill="#2a1d6b" d="M2 2h7v1h-7zM10 2h2v1h-2zM14 2h2v1h-2zM20 2h2v1h-2zM25 2h2v1h-2zM28 2h1v1h-1zM31 2h2v1h-2zM37 2h1v1h-1zM39 2h1v1h-1zM42 2h1v1h-1zM44 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM16 3h1v1h-1zM20 3h1v1h-1zM24 3h2v1h-2zM27 3h1v1h-1zM30 3h1v1h-1zM32 3h2v1h-2zM36 3h2v1h-2zM39 3h4v1h-4zM44 3h1v1h-1zM50 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM15 4h3v1h-3zM20 4h4v1h-4zM25 4h5v1h-5zM31 4h1v1h-1zM33 4h2v1h-2zM41 4h2v1h-2zM44 4h1v1h-1zM46 4h3v1h-3zM50 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM11 5h1v1h-1zM13 5h3v1h-3zM17 5h4v1h-4zM23 5h2v1h-2zM26 5h5v1h-5zM32 5h4v1h-4zM37 5h2v1h-2zM41 5h1v1h-1zM44 5h1v1h-1zM46 5h3v1h-3zM50 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM12 6h1v1h-1zM16 6h1v1h-1zM21 6h1v1h-1zM23 6h6v1h-6zM30 6h1v1h-1zM32 6h3v1h-3zM38 6h2v1h-2zM44 6h1v1h-1zM46 6h3v1h-3zM50 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h6v1h-6zM17 7h1v1h-1zM19 7h1v1h-1zM22 7h3v1h-3zM28 7h1v1h-1zM31 7h2v1h-2zM35 7h3v1h-3zM40 7h1v1h-1zM44 7h1v1h-1zM50 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM38 8h1v1h-1zM40 8h1v1h-1zM42 8h1v1h-1zM44 8h7v1h-7zM10 9h1v1h-1zM15 9h2v1h-2zM18 9h2v1h-2zM21 9h2v1h-2zM24 9h1v1h-1zM28 9h2v1h-2zM36 9h1v1h-1zM38 9h4v1h-4zM4 10h3v1h-3zM8 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h2v1h-2zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h6v1h-6zM31 10h2v1h-2zM34 10h4v1h-4zM39 10h7v1h-7zM48 10h3v1h-3zM2 11h1v1h-1zM4 11h2v1h-2zM9 11h1v1h-1zM13 11h1v1h-1zM15 11h3v1h-3zM19 11h1v1h-1zM21 11h1v1h-1zM24 11h3v1h-3zM31 11h2v1h-2zM39 11h1v1h-1zM44 11h1v1h-1zM48 11h2v1h-2zM5 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM14 12h1v1h-1zM16 12h2v1h-2zM21 12h1v1h-1zM23 12h1v1h-1zM25 12h2v1h-2zM29 12h2v1h-2zM32 12h1v1h-1zM36 12h2v1h-2zM40 12h4v1h-4zM45 12h1v1h-1zM47 12h1v1h-1zM50 12h1v1h-1zM2 13h2v1h-2zM7 13h1v1h-1zM15 13h2v1h-2zM18 13h1v1h-1zM20 13h1v1h-1zM24 13h1v1h-1zM28 13h1v1h-1zM31 13h6v1h-6zM39 13h1v1h-1zM42 13h1v1h-1zM44 13h3v1h-3zM49 13h1v1h-1zM2 14h5v1h-5zM8 14h2v1h-2zM11 14h1v1h-1zM14 14h3v1h-3zM20 14h1v1h-1zM22 14h4v1h-4zM27 14h1v1h-1zM29 14h1v1h-1zM33 14h1v1h-1zM37 14h2v1h-2zM41 14h2v1h-2zM45 14h1v1h-1zM47 14h2v1h-2zM50 14h1v1h-1zM2 15h1v1h-1zM6 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM25 15h1v1h-1zM29 15h3v1h-3zM41 15h1v1h-1zM43 15h3v1h-3zM47 15h1v1h-1zM6 16h3v1h-3zM11 16h2v1h-2zM14 16h2v1h-2zM22 16h2v1h-2zM25 16h2v1h-2zM29 16h2v1h-2zM32 16h1v1h-1zM34 16h3v1h-3zM38 16h1v1h-1zM40 16h3v1h-3zM49 16h2v1h-2zM3 17h2v1h-2zM6 17h1v1h-1zM9 17h2v1h-2zM15 17h1v1h-1zM20 17h4v1h-4zM25 17h2v1h-2zM28 17h1v1h-1zM32 17h1v1h-1zM34 17h2v1h-2zM41 17h3v1h-3zM46 17h2v1h-2zM5 18h1v1h-1zM7 18h2v1h-2zM10 18h1v1h-1zM14 18h5v1h-5zM20 18h3v1h-3zM24 18h1v1h-1zM27 18h1v1h-1zM29 18h3v1h-3zM33 18h1v1h-1zM37 18h3v1h-3zM41 18h1v1h-1zM45 18h1v1h-1zM50 18h1v1h-1zM4 19h1v1h-1zM9 19h2v1h-2zM12 19h1v1h-1zM14 19h2v1h-2zM20 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM30 19h2v1h-2zM33 19h3v1h-3zM37 19h2v1h-2zM42 19h2v1h-2zM45 19h4v1h-4zM3 20h2v1h-2zM6 20h1v1h-1zM8 20h2v1h-2zM11 20h2v1h-2zM14 20h3v1h-3zM20 20h2v1h-2zM25 20h4v1h-4zM30 20h1v1h-1zM32 20h3v1h-3zM39 20h1v1h-1zM41 20h2v1h-2zM44 20h2v1h-2zM47 20h1v1h-1zM49 20h2v1h-2zM2 21h5v1h-5zM9 21h2v1h-2zM13 21h6v1h-6zM20 21h7v1h-7zM31 21h1v1h-1zM33 21h1v1h-1zM35 21h1v1h-1zM37 21h1v1h-1zM39 21h2v1h-2zM42 21h1v1h-1zM44 21h3v1h-3zM49 21h1v1h-1zM2 22h1v1h-1zM4 22h1v1h-1zM8 22h1v1h-1zM13 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM23 22h1v1h-1zM25 22h1v1h-1zM28 22h1v1h-1zM30 22h3v1h-3zM37 22h4v1h-4zM42 22h1v1h-1zM44 22h2v1h-2zM48 22h3v1h-3zM2 23h5v1h-5zM11 23h1v1h-1zM13 23h3v1h-3zM18 23h2v1h-2zM21 23h2v1h-2zM24 23h1v1h-1zM26 23h1v1h-1zM28 23h2v1h-2zM31 23h3v1h-3zM37 23h2v1h-2zM43 23h2v1h-2zM48 23h1v1h-1zM2 24h1v1h-1zM6 24h5v1h-5zM12 24h1v1h-1zM14 24h1v1h-1zM16 24h2v1h-2zM19 24h11v1h-11zM31 24h4v1h-4zM36 24h3v1h-3zM40 24h7v1h-7zM48 24h3v1h-3zM2 25h1v1h-1zM6 25h1v1h-1zM10 25h1v1h-1zM12 25h2v1h-2zM17 25h2v1h-2zM20 25h1v1h-1zM23 25h2v1h-2zM28 25h1v1h-1zM31 25h1v1h-1zM35 25h1v1h-1zM42 25h1v1h-1zM46 25h1v1h-1zM50 25h1v1h-1zM2 26h2v1h-2zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h2v1h-2zM15 26h1v1h-1zM18 26h1v1h-1zM21 26h2v1h-2zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h7v1h-7zM36 26h1v1h-1zM38 26h3v1h-3zM42 26h1v1h-1zM44 26h1v1h-1zM46 26h5v1h-5zM2 27h5v1h-5zM10 27h12v1h-12zM24 27h1v1h-1zM28 27h1v1h-1zM34 27h1v1h-1zM37 27h3v1h-3zM41 27h2v1h-2zM46 27h1v1h-1zM50 27h1v1h-1zM4 28h1v1h-1zM6 28h7v1h-7zM14 28h1v1h-1zM17 28h2v1h-2zM20 28h3v1h-3zM24 28h5v1h-5zM30 28h1v1h-1zM33 28h2v1h-2zM36 28h2v1h-2zM40 28h7v1h-7zM49 28h1v1h-1zM4 29h1v1h-1zM7 29h1v1h-1zM10 29h1v1h-1zM12 29h2v1h-2zM15 29h2v1h-2zM19 29h2v1h-2zM23 29h1v1h-1zM26 29h2v1h-2zM29 29h1v1h-1zM31 29h2v1h-2zM35 29h1v1h-1zM39 29h2v1h-2zM42 29h2v1h-2zM45 29h1v1h-1zM47 29h1v1h-1zM2 30h2v1h-2zM7 30h3v1h-3zM11 30h1v1h-1zM15 30h3v1h-3zM20 30h1v1h-1zM22 30h1v1h-1zM27 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM37 30h7v1h-7zM45 30h1v1h-1zM47 30h3v1h-3zM2 31h2v1h-2zM7 31h1v1h-1zM9 31h1v1h-1zM11 31h4v1h-4zM19 31h1v1h-1zM21 31h1v1h-1zM27 31h1v1h-1zM38 31h2v1h-2zM44 31h1v1h-1zM48 31h1v1h-1zM6 32h3v1h-3zM10 32h5v1h-5zM16 32h1v1h-1zM22 32h1v1h-1zM24 32h1v1h-1zM26 32h2v1h-2zM32 32h1v1h-1zM35 32h2v1h-2zM38 32h1v1h-1zM40 32h6v1h-6zM48 32h3v1h-3zM2 33h3v1h-3zM10 33h1v1h-1zM13 33h1v1h-1zM16 33h1v1h-1zM19 33h1v1h-1zM21 33h3v1h-3zM25 33h2v1h-2zM30 33h4v1h-4zM37 33h4v1h-4zM42 33h1v1h-1zM50 33h1v1h-1zM3 34h1v1h-1zM5 34h1v1h-1zM8 34h2v1h-2zM13 34h1v1h-1zM15 34h1v1h-1zM17 34h1v1h-1zM19 34h1v1h-1zM22 34h1v1h-1zM24 34h1v1h-1zM28 34h1v1h-1zM31 34h2v1h-2zM35 34h1v1h-1zM38 34h2v1h-2zM41 34h1v1h-1zM44 34h6v1h-6zM4 35h2v1h-2zM10 35h1v1h-1zM12 35h1v1h-1zM15 35h3v1h-3zM21 35h1v1h-1zM23 35h4v1h-4zM29 35h2v1h-2zM33 35h1v1h-1zM37 35h2v1h-2zM41 35h1v1h-1zM44 35h2v1h-2zM47 35h3v1h-3zM6 36h1v1h-1zM8 36h6v1h-6zM15 36h3v1h-3zM19 36h1v1h-1zM21 36h1v1h-1zM23 36h3v1h-3zM27 36h5v1h-5zM35 36h2v1h-2zM38 36h1v1h-1zM40 36h2v1h-2zM43 36h4v1h-4zM49 36h2v1h-2zM2 37h1v1h-1zM6 37h2v1h-2zM9 37h3v1h-3zM13 37h3v1h-3zM19 37h1v1h-1zM21 37h1v1h-1zM23 37h4v1h-4zM32 37h1v1h-1zM37 37h1v1h-1zM39 37h2v1h-2zM43 37h1v1h-1zM50 37h1v1h-1zM3 38h2v1h-2zM7 38h4v1h-4zM13 38h2v1h-2zM17 38h1v1h-1zM22 38h3v1h-3zM27 38h1v1h-1zM31 38h1v1h-1zM35 38h4v1h-4zM40 38h4v1h-4zM46 38h4v1h-4zM3 39h1v1h-1zM7 39h1v1h-1zM11 39h7v1h-7zM20 39h1v1h-1zM26 39h1v1h-1zM28 39h2v1h-2zM33 39h1v1h-1zM37 39h3v1h-3zM41 39h5v1h-5zM48 39h2v1h-2zM3 40h1v1h-1zM7 40h2v1h-2zM10 40h1v1h-1zM12 40h1v1h-1zM14 40h2v1h-2zM17 40h3v1h-3zM22 40h1v1h-1zM25 40h2v1h-2zM29 40h2v1h-2zM34 40h1v1h-1zM36 40h1v1h-1zM38 40h8v1h-8zM47 40h4v1h-4zM3 41h3v1h-3zM9 41h5v1h-5zM19 41h2v1h-2zM22 41h3v1h-3zM27 41h1v1h-1zM29 41h1v1h-1zM31 41h1v1h-1zM34 41h1v1h-1zM36 41h1v1h-1zM39 41h2v1h-2zM46 41h1v1h-1zM48 41h2v1h-2zM2 42h3v1h-3zM8 42h1v1h-1zM11 42h5v1h-5zM17 42h1v1h-1zM22 42h1v1h-1zM24 42h10v1h-10zM35 42h4v1h-4zM40 42h8v1h-8zM49 42h1v1h-1zM10 43h1v1h-1zM15 43h2v1h-2zM19 43h1v1h-1zM21 43h1v1h-1zM24 43h1v1h-1zM28 43h2v1h-2zM31 43h1v1h-1zM33 43h1v1h-1zM36 43h1v1h-1zM39 43h2v1h-2zM42 43h1v1h-1zM46 43h1v1h-1zM2 44h7v1h-7zM11 44h4v1h-4zM16 44h2v1h-2zM21 44h2v1h-2zM24 44h1v1h-1zM26 44h1v1h-1zM28 44h1v1h-1zM32 44h2v1h-2zM35 44h1v1h-1zM37 44h1v1h-1zM42 44h1v1h-1zM44 44h1v1h-1zM46 44h2v1h-2zM49 44h2v1h-2zM2 45h1v1h-1zM8 45h1v1h-1zM11 45h1v1h-1zM14 45h1v1h-1zM16 45h1v1h-1zM18 45h3v1h-3zM22 45h1v1h-1zM24 45h1v1h-1zM28 45h1v1h-1zM31 45h1v1h-1zM34 45h3v1h-3zM39 45h4v1h-4zM46 45h1v1h-1zM2 46h1v1h-1zM4 46h3v1h-3zM8 46h1v1h-1zM10 46h5v1h-5zM17 46h1v1h-1zM21 46h2v1h-2zM24 46h6v1h-6zM32 46h2v1h-2zM37 46h10v1h-10zM48 46h2v1h-2zM2 47h1v1h-1zM4 47h3v1h-3zM8 47h1v1h-1zM10 47h2v1h-2zM13 47h1v1h-1zM16 47h1v1h-1zM18 47h2v1h-2zM21 47h2v1h-2zM25 47h1v1h-1zM27 47h2v1h-2zM33 47h1v1h-1zM35 47h1v1h-1zM38 47h2v1h-2zM44 47h1v1h-1zM46 47h1v1h-1zM48 47h1v1h-1zM50 47h1v1h-1zM2 48h1v1h-1zM4 48h3v1h-3zM8 48h1v1h-1zM10 48h1v1h-1zM12 48h8v1h-8zM21 48h2v1h-2zM24 48h1v1h-1zM32 48h1v1h-1zM34 48h8v1h-8zM43 48h3v1h-3zM48 48h3v1h-3zM2 49h1v1h-1zM8 49h1v1h-1zM11 49h1v1h-1zM13 49h1v1h-1zM19 49h1v1h-1zM22 49h2v1h-2zM27 49h2v1h-2zM34 49h1v1h-1zM39 49h2v1h-2zM43 49h4v1h-4zM50 49h1v1h-1zM2 50h7v1h-7zM12 50h1v1h-1zM14 50h1v1h-1zM17 50h1v1h-1zM21 50h1v1h-1zM23 50h1v1h-1zM25 50h1v1h-1zM27 50h1v1h-1zM33 50h1v1h-1zM35 50h1v1h-1zM37 50h5v1h-5zM45 50h6v1h-6z"/><rect x="19.54" y="19.54" width="13.92" height="13.92" rx="1.6" fill="#fff"/><image href="../../logo.png" x="20.14" y="20.14" width="12.72" height="12.72" clip-path="inset(0 round 1.2px)"/></svg><p>এই QR কোডেও লোগো বসানো আছে। ফোনের ক্যামেরা দিয়ে স্ক্যান করলে Google Play তে QRify খুলবে।</p></div>
+</div></div></section>
+<section class="alt-bg"><div class="wrap"><div class="sec-head"><span class="ftag">গাইড</span><h2>আরও গাইড</h2></div><div class="cards3" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><a class="card" data-tilt="8" href="../logo-qr-code/"><div class="ico3d lift">🖼️</div><h3 class="lift">লোগোসহ QR কোড</h3><p>QR কোডের মাঝখানে দোকানের লোগো বসান, রঙ মেলান নিজের ব্র্যান্ডের সাথে।</p><span class="more">গাইডটা পড়ুন →</span></a><a class="card" data-tilt="8" href="../menu-qr-code/"><div class="ico3d lift">🍽️</div><h3 class="lift">রেস্টুরেন্টের মেনু QR</h3><p>মেনু অনলাইনে রেখে লিংকটা লোগোসহ QR বানান, প্রতিটা টেবিলে রেখে দিন।</p><span class="more">গাইডটা পড়ুন →</span></a></div></div></section>
 </main>
 <footer><div class="wrap">
-<span>© 2026 QRify · IntelliCraft Technologies</span>
-<span><a href="../../bn/">QRify</a> · <a href="../../../">বানিয়েছেন মো. নাসির উদ্দিন</a></span>
+<div class="f-top">
+<div class="f-brand"><span class="wm"><img src="../../logo.png" alt="" width="34" height="34">QRify</span><p>Android এ ফ্রি। বিজ্ঞাপন নেই, অ্যাকাউন্ট লাগে না।</p><a class="btn play" href="https://play.google.com/store/apps/details?id=com.intellicraft.qrify&amp;referrer=utm_source%3Dnasirsunny50.github.io%26utm_medium%3Dfooter_bn" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.3-9.7zM15.3 13.4l2.9 3-11 6.3c-.5.3-1 .3-1.4.1zM15.3 10.6 6.8 1.2c.4-.2.9-.2 1.4.1l10 5.7zM19.6 8l2.3 1.3c1.2.7 1.2 2.6 0 3.3L19.6 14l-3.2-3z"/></svg><span><small>ডাউনলোড করুন</small><b>Google Play থেকে</b></span></a></div>
+<nav class="f-col" aria-label="গাইড"><h4>গাইড</h4><a href="../../bn/logo-qr-code/">লোগোসহ QR কোড</a><a href="../../bn/menu-qr-code/">রেস্টুরেন্টের মেনু QR</a><a href="../../bn/wifi-qr-code/">Wi-Fi QR কোড</a></nav>
+<nav class="f-col" aria-label="অ্যাপ"><h4>অ্যাপ</h4><a href="../../bn/#features">ফিচার</a><a href="../../bn/#faq">প্রশ্ন</a><a href="https://nasirsunny50.github.io/qrify/wifi-qr-code/" hreflang="en" lang="en">English</a></nav>
+<nav class="f-col" aria-label="আরও প্রোডাক্ট"><h4>আরও প্রোডাক্ট</h4><a href="../../../hrm/">HRM Craft</a><a href="../../../storecraft/">StoreCraft</a><a href="../../../face-defender/">Face Defender</a><a href="../../../craftbot/">CraftBot</a><a href="../../../cameriqo/">Cameriqo</a></nav>
+</div>
+<div class="f-bottom"><span>© 2026 QRify · <a href="https://www.intellicrafttechnologies.com/" target="_blank" rel="noopener">IntelliCraft Technologies</a></span><a href="../../../" target="_blank" rel="noopener">বানিয়েছেন মো. নাসির উদ্দিন ↗</a></div>
 </div></footer>
+<script src="../../../shared/product.js"></script>
 </body>
 </html>
